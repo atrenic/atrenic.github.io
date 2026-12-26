@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atrenic — Build Trust</title>
+  <meta
+    name="description"
+    content="Atrenic is a verification-first autonomous code review engine built for high-severity bug detection, repository-scale context, and zero-noise signal."
+  />
+  <meta property="og:title" content="Atrenic — Build Trust" />
+  <meta
+    property="og:description"
+    content="Catch production-critical defects before merge without drowning engineers in false positives. Container-isolated, model-agnostic, and ready for ReviewBench 1.0."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://atrenic.com" />
+  <meta property="og:image" content="https://atrenic.com/assets/atrenic-avatar-dark.png" />
+  <link rel="icon" type="image/png" href="assets/atrenic-favicon.png" />
+  <link rel="apple-touch-icon" href="assets/atrenic-avatar-dark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="container nav" aria-label="Primary navigation">
+      <a href="#" class="brand" aria-label="Atrenic Home">
+        <img
+          src="assets/atrenic-mark.png"
+          alt="Atrenic logo"
+          class="brand-mark"
+          width="32"
+          height="32"
+        />
+        <span class="brand-name">atrenic</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#security">Security</a>
+        <a href="#benchmark">ReviewBench 1.0</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/atrenic" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          GitHub
+        </a>
+        <a href="#early-access" class="btn btn-primary">Request Access</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-emblem" aria-hidden="true">
+            <img
+              src="assets/atrenic-mark.png"
+              alt=""
+              width="64"
+              height="64"
+            />
+          </div>
+          <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Preparing for ReviewBench 1.0 &middot; Private Preview</span>
+          </div>
+
+          <h1 class="hero-title">
+            Build <span class="title-accent">Trust</span>
+          </h1>
+
+          <p class="hero-sub">
+            Atrenic is a verification-first autonomous code reviewer engineered for
+            high-severity defects. It reasons across your repository's real invariants
+            and filters speculation before a single comment reaches your pull request.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#early-access" class="btn btn-primary btn-lg">
+              Request Early Access
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#demo" class="btn btn-secondary btn-lg">
+              Inspect a Verified Finding
+            </a>
+          </div>
+
+          <ul class="trust-strip" aria-label="Core assurances">
+            <li>
+              <span class="trust-check" aria-hidden="true"></span>
+              Precision-first verification
+            </li>
+            <li>
+              <span class="trust-check" aria-hidden="true"></span>
+              Repository-wide context
+            </li>
+            <li>
+              <span class="trust-check" aria-hidden="true"></span>
+              Zero source retention
+            </li>
+            <li>
+              <span class="trust-check" aria-hidden="true"></span>
+              Container-isolated
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Verification Preview -->
+        <div id="demo" class="preview-shell" aria-label="Interactive verified finding preview">
+          <div class="preview-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Sample bug classes">
+              <button class="tab-btn is-active" role="tab" aria-selected="true" data-case="auth">
+                Auth Boundary
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-case="race">
+                State Race
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-case="contract">
+                API Contract
+              </button>
+            </div>
+            <div class="preview-status">
+              <span class="status-badge">Verified</span>
+            </div>
+          </div>
+
+          <div class="preview-body">
+            <div class="code-pane">
+              <div class="pane-header">
+                <span class="mono file-path" id="case-file">src/auth/session_guard.ts</span>
+                <span class="mono diff-stat" id="case-lines">L42–L58</span>
+              </div>
+              <pre class="code-block" id="case-code" aria-live="polite"></pre>
+            </div>
+
+            <div class="finding-pane">
+              <div class="finding-header">
+                <span class="sev-chip" id="case-sev">HIGH SEVERITY</span>
+                <span class="mono finding-cat" id="case-cat">security / authorization</span>
+              </div>
+              <h3 class="finding-title" id="case-title"></h3>
+              <p class="finding-desc" id="case-desc"></p>
+
+              <div class="evidence-box">
+                <div class="evidence-label">Verification Evidence</div>
+                <ul class="evidence-list" id="case-evidence"></ul>
+              </div>
+
+              <div class="noise-bar">
+                <div class="noise-metric">
+                  <span class="noise-val mono" id="case-filtered">11</span>
+                  <span class="noise-lbl">unverified candidates discarded</span>
+                </div>
+                <div class="noise-metric">
+                  <span class="noise-val mono accent-val">1</span>
+                  <span class="noise-lbl">proven finding surfaced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signal vs Noise Strip -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-kicker mono">01 / SIGNAL OVER VOLUME</div>
+            <h2>Built to earn developer trust.</h2>
+            <p>
+              Teams abandon reviewers that flood pull requests with style nits and
+              hallucinated warnings. Atrenic treats every false positive as a defect and
+              only surfaces issues backed by concrete code evidence.
+            </p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-kicker mono">02 / BEYOND THE DIFF HUNK</div>
+            <h2>Context that matches how bugs happen.</h2>
+            <p>
+              Production incidents rarely live inside a single changed line. Atrenic traces
+              call sites, shared state, and cross-file contracts across the codebase to
+              catch regressions diff-only tools cannot see.
+            </p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-kicker mono">03 / SEVERITY DISCIPLINE</div>
+            <h2>Focused on what actually breaks production.</h2>
+            <p>
+              Authorization bypasses, data corruption, silent fallback failures, resource
+              leaks, and subtle concurrency races — surfaced with exact line anchors and
+              concise root-cause explanations.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow mono">CAPABILITIES</div>
+          <h2>Engineered for high-stakes pull requests.</h2>
+          <p>
+            Every stage of Atrenic is designed around one outcome: maximizing detection of
+            genuine high-severity defects while keeping developer review fatigue near zero.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card card-wide">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
+              </svg>
+            </div>
+            <h3>Evidence-Backed Verification</h3>
+            <p>
+              Candidate issues are stress-tested against the live checkout before reporting.
+              If a claim cannot survive scrutiny against surrounding guards, types, and
+              control flow, it never reaches your team.
+            </p>
+            <div class="tag-row mono">
+              <span>Grounded Line Anchors</span>
+              <span>Speculation Filtered</span>
+              <span>SARIF 2.1.0</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="6" r="2.5" />
+                <circle cx="12" cy="18" r="2.5" />
+                <path d="M8.2 7.2L10.8 15.6M15.8 7.2L13.2 15.6M8.5 6h7" />
+              </svg>
+            </div>
+            <h3>Repository-Scale Awareness</h3>
+            <p>
+              Resolves symbol definitions, upstream callers, and architectural invariants
+              across large multi-language repositories — from 5-line hotfixes to sprawling
+              cross-service refactors.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                <path d="M7 10v4M17 10v4" />
+              </svg>
+            </div>
+            <h3>Model-Agnostic Frontier Engine</h3>
+            <p>
+              Decoupled from any single LLM vendor. Atrenic stays ahead of the frontier by
+              orchestrating the strongest reasoning models across providers without
+              rewriting your review workflow.
+            </p>
+          </article>
+
+          <article class="card card-wide">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                <path d="M9 9h6v6H9z" />
+              </svg>
+            </div>
+            <h3>Hermetic Container Execution</h3>
+            <p>
+              Ships as a lean, self-contained Linux container designed for ephemeral CI
+              runners and air-tight egress policies. Zero persistent state between runs,
+              zero external repository scraping, and full compatibility with standard Git
+              forges.
+            </p>
+            <div class="tag-row mono">
+              <span>linux/amd64</span>
+              <span>Strict Egress Allowlist</span>
+              <span>Deterministic Output</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow mono">HOW IT FITS</div>
+          <h2>Drop into CI without reshaping your stack.</h2>
+          <p>
+            Atrenic operates directly on a Git commit range and emits structured findings
+            your existing tooling already understands.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num mono">01</div>
+            <h3>Provide Base &amp; Head</h3>
+            <p>
+              Point the container at your repository checkout and pull request range inside
+              GitHub Actions, GitLab CI, or your own ephemeral build runner.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">02</div>
+            <h3>Deep Local Inspection</h3>
+            <p>
+              Atrenic builds repository context locally inside the sandbox, inspects
+              behavioral changes, and verifies candidate defects strictly against the code.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">03</div>
+            <h3>Act on Proven Findings</h3>
+            <p>
+              Consume clean JSON or SARIF 2.1.0 output directly in pull request checks,
+              security dashboards, or pre-merge quality gates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Benchmark Section -->
+    <section id="security" class="section">
+      <div class="container split-grid">
+        <div class="panel">
+          <div class="eyebrow mono">SECURITY &amp; ISOLATION</div>
+          <h2>Designed for zero-trust codebases.</h2>
+          <p class="panel-intro">
+            Source code stays inside your execution boundary. Atrenic never requires
+            persistent GitHub App access to your repositories or third-party code indexing
+            services.
+          </p>
+
+          <dl class="spec-list">
+            <div>
+              <dt>Network Boundary</dt>
+              <dd>Direct HTTPS calls to declared model endpoints only. No web search, no GitHub API connectors, no telemetry beacons.</dd>
+            </div>
+            <div>
+              <dt>Data Residency</dt>
+              <dd>Ephemeral per-PR containers discarded immediately after completion. Zero Atrenic-side source storage.</dd>
+            </div>
+            <div>
+              <dt>Private Distribution</dt>
+              <dd>Digest-pinned container images built for reproducible enterprise and benchmark execution.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div id="benchmark" class="panel panel-highlight">
+          <div class="eyebrow mono">INDEPENDENT EVALUATION</div>
+          <h2>Built for ReviewBench 1.0.</h2>
+          <p class="panel-intro">
+            Benchmarks only matter when they are blind, reproducible, and free of leakage.
+            Atrenic is packaged to the exact ReviewBench container contract and ready for
+            the upcoming ReviewBench 1.0 release.
+          </p>
+
+          <div class="bench-checklist">
+            <div class="bench-item">
+              <span class="bench-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Zero-Leakage Architecture</strong>
+                <p>No hosted web search or forge connectors — immune to upstream PR comment leakage.</p>
+              </div>
+            </div>
+            <div class="bench-item">
+              <span class="bench-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Standard Runner Footprint</strong>
+                <p>Engineered to run comfortably within standard 4-vCPU ephemeral runner limits.</p>
+              </div>
+            </div>
+            <div class="bench-item">
+              <span class="bench-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Digest-Pinned Reproducibility</strong>
+                <p>Immutable OCI image digests with explicit configuration labels for transparent auditing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Access CTA -->
+    <section id="early-access" class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="eyebrow mono">PRIVATE PREVIEW</div>
+          <h2>Bring verification-first code review to your team.</h2>
+          <p>
+            We are onboarding select engineering teams ahead of our ReviewBench 1.0 debut.
+            Reach out to schedule a technical evaluation on your own repositories.
+          </p>
+
+          <form class="access-form" id="access-form" novalidate>
+            <label for="work-email" class="sr-only">Work email</label>
+            <input
+              id="work-email"
+              name="email"
+              type="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-lg">Request Access</button>
+          </form>
+
+          <div class="form-note" id="form-feedback" role="status" aria-live="polite">
+            Or email directly:
+            <a href="mailto:hello@atrenic.com">hello@atrenic.com</a>
+            <button type="button" class="copy-btn mono" id="copy-email" data-email="hello@atrenic.com">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="assets/atrenic-mark.png"
+          alt="Atrenic logo"
+          class="brand-mark brand-mark-sm"
+          width="24"
+          height="24"
+        />
+        <span class="mono">&copy; <span id="year">2026</span> Atrenic</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/atrenic" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@atrenic.com">hello@atrenic.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
