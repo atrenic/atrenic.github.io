@@ -165,24 +165,67 @@
     });
   }
 
-  // Static-host-friendly early access form
+  // Browser-native early access form backed by Cloudflare Worker
+  const API_ENDPOINT = "https://api.atrenic.com/early-access";
   const form = document.getElementById("access-form");
   const emailInput = document.getElementById("work-email");
-  const feedback = document.getElementById("form-feedback");
-  if (form && emailInput && feedback) {
-    form.addEventListener("submit", (e) => {
+  const hpInput = document.getElementById("company-url");
+  const submitBtn = document.getElementById("access-submit");
+  const statusEl = document.getElementById("form-status");
+
+  function setStatus(message, kind) {
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.textContent = message;
+    statusEl.className = `form-status ${kind === "ok" ? "is-success" : "is-error"}`;
+  }
+
+  if (form && emailInput && submitBtn) {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = emailInput.value.trim();
-      if (!val || !val.includes("@")) {
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        setStatus("Please enter a valid work email address.", "err");
         emailInput.focus();
         return;
       }
-      const subject = encodeURIComponent("Atrenic Early Access Request");
-      const body = encodeURIComponent(
-        `Hi Atrenic team,\n\nI'd like to request early access for ${val}.\n`
-      );
-      window.location.href = `mailto:hello@atrenic.com?subject=${subject}&body=${body}`;
-      feedback.textContent = `Opening email draft for ${val} to hello@atrenic.com.`;
+
+      const origLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      if (statusEl) statusEl.hidden = true;
+
+      try {
+        const resp = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: val,
+            company_url: hpInput ? hpInput.value : "",
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(
+            data.error || "Could not submit right now. Please email hello@atrenic.com."
+          );
+        }
+        emailInput.value = "";
+        setStatus(
+          data.message || "You're on the early access list. We'll be in touch shortly.",
+          "ok"
+        );
+      } catch (err) {
+        setStatus(
+          err instanceof Error && err.message
+            ? err.message
+            : "Network error — please email hello@atrenic.com directly.",
+          "err"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origLabel;
+      }
     });
   }
 

@@ -904,6 +904,36 @@ body {
   box-shadow: 0 0 0 3px rgba(216, 170, 130, 0.18);
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.access-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.form-status {
+  margin: 0.9rem auto 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  max-width: 460px;
+}
+
+.form-status.is-success {
+  color: var(--verified);
+}
+
+.form-status.is-error {
+  color: var(--danger);
+}
+
 .form-note {
   margin-top: 1.1rem;
   font-size: 0.85rem;
