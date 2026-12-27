@@ -165,10 +165,17 @@
     });
   }
 
-  // Browser-native early access form backed by Cloudflare Worker
+  // Browser-native qualified early access form backed by Cloudflare Worker
   const API_ENDPOINT = "https://api.atrenic.com/early-access";
+  const pageLoadedAt = Date.now();
   const form = document.getElementById("access-form");
+  const nameInput = document.getElementById("req-name");
   const emailInput = document.getElementById("work-email");
+  const typeInput = document.getElementById("req-type");
+  const companyInput = document.getElementById("req-company");
+  const sizeInput = document.getElementById("req-size");
+  const forgeInput = document.getElementById("req-forge");
+  const objectivesInput = document.getElementById("req-objectives");
   const hpInput = document.getElementById("company-url");
   const submitBtn = document.getElementById("access-submit");
   const statusEl = document.getElementById("form-status");
@@ -180,13 +187,26 @@
     statusEl.className = `form-status ${kind === "ok" ? "is-success" : "is-error"}`;
   }
 
-  if (form && emailInput && submitBtn) {
+  if (form && nameInput && emailInput && objectivesInput && submitBtn) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const val = emailInput.value.trim();
-      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const objectivesVal = objectivesInput.value.trim();
+
+      if (nameVal.length < 2) {
+        setStatus("Please enter your name.", "err");
+        nameInput.focus();
+        return;
+      }
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
         setStatus("Please enter a valid work email address.", "err");
         emailInput.focus();
+        return;
+      }
+      if (objectivesVal.length < 20) {
+        setStatus("Please add a brief sentence (at least 20 characters) about your goals or stack.", "err");
+        objectivesInput.focus();
         return;
       }
 
@@ -200,8 +220,15 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email: val,
+            name: nameVal,
+            email: emailVal,
+            account_type: typeInput ? typeInput.value : "company",
+            company: companyInput ? companyInput.value.trim() : "",
+            team_size: sizeInput ? sizeInput.value : "2-10",
+            forge: forgeInput ? forgeInput.value : "github",
+            objectives: objectivesVal,
             company_url: hpInput ? hpInput.value : "",
+            dwell_ms: Date.now() - pageLoadedAt,
           }),
         });
         const data = await resp.json().catch(() => ({}));
@@ -210,9 +237,9 @@
             data.error || "Could not submit right now. Please email hello@atrenic.com."
           );
         }
-        emailInput.value = "";
+        form.reset();
         setStatus(
-          data.message || "You're on the early access list. We'll be in touch shortly.",
+          data.message || "Thanks — you're on the early access list. We'll follow up shortly.",
           "ok"
         );
       } catch (err) {

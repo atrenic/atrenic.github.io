@@ -419,16 +419,83 @@
             Reach out to schedule a technical evaluation on your own repositories.
           </p>
 
-          <form class="access-form" id="access-form" novalidate>
-            <label for="work-email" class="sr-only">Work email</label>
-            <input
-              id="work-email"
-              name="email"
-              type="email"
-              placeholder="you@company.com"
-              autocomplete="email"
-              required
-            />
+          <form class="access-form access-form-grid" id="access-form" novalidate>
+            <div class="field">
+              <label for="req-name">Name</label>
+              <input
+                id="req-name"
+                name="name"
+                type="text"
+                placeholder="Alex Rivera"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="work-email">Work email</label>
+              <input
+                id="work-email"
+                name="email"
+                type="email"
+                placeholder="alex@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="req-type">Account type</label>
+              <select id="req-type" name="account_type" required>
+                <option value="company" selected>Company / Engineering Team</option>
+                <option value="enterprise">Enterprise / Security</option>
+                <option value="individual">Individual / Solo Developer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="req-company">Organization <span class="opt">(optional)</span></label>
+              <input
+                id="req-company"
+                name="company"
+                type="text"
+                placeholder="Company or project name"
+                autocomplete="organization"
+              />
+            </div>
+
+            <div class="field">
+              <label for="req-size">Engineering team size</label>
+              <select id="req-size" name="team_size" required>
+                <option value="1">Solo (1)</option>
+                <option value="2-10" selected>2–10 engineers</option>
+                <option value="11-50">11–50 engineers</option>
+                <option value="51-250">51–250 engineers</option>
+                <option value="250+">250+ engineers</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="req-forge">Primary Git forge</label>
+              <select id="req-forge" name="forge" required>
+                <option value="github" selected>GitHub</option>
+                <option value="gitlab">GitLab</option>
+                <option value="bitbucket">Bitbucket</option>
+                <option value="self-hosted">Self-Hosted / Other</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="req-objectives">What are you hoping to improve?</label>
+              <textarea
+                id="req-objectives"
+                name="objectives"
+                rows="3"
+                placeholder="Languages/stack, PR volume, or the defect classes you care about most (e.g., auth bugs, concurrency races, cutting review noise)..."
+                required
+              ></textarea>
+            </div>
+
             <input
               type="text"
               name="company_url"
@@ -438,9 +505,12 @@
               autocomplete="off"
               aria-hidden="true"
             />
-            <button type="submit" class="btn btn-primary btn-lg" id="access-submit">
-              Request Access
-            </button>
+
+            <div class="field-full form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="access-submit">
+                Request Early Access
+              </button>
+            </div>
           </form>
 
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
